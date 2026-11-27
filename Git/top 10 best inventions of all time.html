@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ten Inventions That Changed Everything</title>
+  <meta name="description" content="A ranked look at the ten greatest inventions in human history.">
+
+  <!-- Fonts: Playfair Display for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Colors & basics ---------- */
+    :root {
+      --bg: #f4f6f9;
+      --ink: #14213d;
+      --muted: #5b6478;
+      --accent: #b08d57;
+      --line: #dde2ea;
+      --hero-bg: #14213d;
+      --hero-text: #f4f6f9;
+      --tile-bg: #14213d;
+      --btn-bg: #14213d;
+      --btn-text: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1627;
+        --ink: #eef1f6;
+        --muted: #a3adc2;
+        --line: #26344f;
+        --hero-bg: #0a101d;
+        --tile-bg: #16213a;
+        --btn-bg: #b08d57;
+        --btn-text: #0e1627;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    h1, h2 { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 11px 26px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      border: 2px solid var(--btn-bg);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .btn-gold { background: var(--accent); border-color: var(--accent); color: #14213d; }
+    .btn-gold:hover, .btn-gold:focus-visible { background: transparent; color: var(--hero-text); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      text-align: center;
+      padding: 110px 24px 100px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      max-width: 820px;
+      margin: 0 auto 24px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      color: #b9c1d3;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- List of inventions ---------- */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 72px 24px 40px;
+    }
+
+    .invention {
+      display: grid;
+      grid-template-columns: 90px 1fr 230px;
+      gap: 32px;
+      align-items: center;
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .invention:last-child { border-bottom: none; }
+
+    .rank {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .invention h2 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 6px; }
+
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+
+    .invention p { max-width: 58ch; }
+
+    .impact {
+      margin-top: 16px;
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .impact strong { color: var(--ink); font-weight: 500; }
+
+    /* ---------- Pictures ---------- */
+    .pic {
+      background: var(--tile-bg);
+      border-radius: 14px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .pic svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 40px 24px 60px;
+      border-top: 1px solid var(--line);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Tablet & mobile ---------- */
+    @media (max-width: 800px) {
+      .invention { grid-template-columns: 70px 1fr; }
+      .pic { grid-column: 1 / -1; grid-row: 2; max-width: 240px; }
+      .rank { font-size: 3.2rem; }
+    }
+
+    @media (max-width: 500px) {
+      .invention { grid-template-columns: 1fr; gap: 12px; }
+      .pic { grid-row: auto; }
+      .hero { padding: 80px 20px 70px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <h1>The Ten Inventions That Changed Everything</h1>
+    <p>From a simple wooden disc to a network that connects billions of people, these are the ideas that shaped how we live.</p>
+    <a class="btn btn-gold" href="#list">Start exploring</a>
+  </header>
+
+  <main id="list">
+
+    <!-- 1 -->
+    <article class="invention">
+      <div class="rank">1</div>
+      <div>
+        <h2>The Wheel</h2>
+        <div class="meta">About 3500 BCE · Mesopotamia</div>
+        <p>First used for making pottery, the wheel soon moved people and goods across land. Almost every machine built since contains a wheel or a gear that grew from it.</p>
+        <p class="impact"><strong>Why it matters:</strong> It made trade, farming, and travel faster and easier.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Wheel" target="_blank" rel="noopener">Learn more about the wheel</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a spoked wheel">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="7"/><path d="M50 12v31M50 57v31M12 50h31M57 50h31M23 23l22 22M55 55l22 22M77 23L55 45M45 55L23 77"/></svg>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="invention">
+      <div class="rank">2</div>
+      <div>
+        <h2>The Printing Press</h2>
+        <div class="meta">1440 · Johannes Gutenberg</div>
+        <p>Movable metal type let a single workshop produce hundreds of identical books. Before it, every book was copied by hand and only the wealthy could own one.</p>
+        <p class="impact"><strong>Why it matters:</strong> Knowledge became cheap, and ideas spread across the world.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Printing_press" target="_blank" rel="noopener">Learn more about the printing press</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of an open book">
+        <svg viewBox="0 0 100 100"><path d="M12 24h35c3 0 3 3 3 3v56s0-3-3-3H12zM88 24H53c-3 0-3 3-3 3v56s0-3 3-3h35z"/><path d="M22 38h18M22 48h18M22 58h18M60 38h18M60 48h18M60 58h18"/></svg>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="invention">
+      <div class="rank">3</div>
+      <div>
+        <h2>The Vaccine</h2>
+        <div class="meta">1796 · Edward Jenner</div>
+        <p>Jenner showed that exposure to cowpox could protect a person from smallpox. The idea grew into a method of training the body to fight disease before it strikes.</p>
+        <p class="impact"><strong>Why it matters:</strong> Vaccines wiped out smallpox and save millions of lives every year.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Vaccine" target="_blank" rel="noopener">Learn more about vaccines</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a syringe">
+        <svg viewBox="0 0 100 100"><g transform="rotate(45 50 50)"><rect x="40" y="26" width="20" height="40" rx="3"/><path d="M50 26V12M39 12h22M50 66v22M40 36h8M40 46h8M40 56h8"/></g></svg>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="invention">
+      <div class="rank">4</div>
+      <div>
+        <h2>The Steam Engine</h2>
+        <div class="meta">1712 · Thomas Newcomen, improved by James Watt</div>
+        <p>Burning fuel to boil water and push a piston gave humanity a source of power that did not depend on muscle, wind, or flowing rivers.</p>
+        <p class="impact"><strong>Why it matters:</strong> It powered factories, trains, and ships, and began the Industrial Revolution.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Steam_engine" target="_blank" rel="noopener">Learn more about the steam engine</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a steam locomotive">
+        <svg viewBox="0 0 100 100"><path d="M10 48h52v24H10zM62 38h22v34H62zM18 32h10v16H18z"/><circle cx="26" cy="76" r="8"/><circle cx="48" cy="76" r="8"/><circle cx="74" cy="76" r="8"/><circle cx="26" cy="20" r="4"/><circle cx="34" cy="11" r="3"/><path d="M4 82h92"/></svg>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="invention">
+      <div class="rank">5</div>
+      <div>
+        <h2>The Electric Light Bulb</h2>
+        <div class="meta">1879 · Thomas Edison and Joseph Swan</div>
+        <p>A practical, long-lasting bulb turned electricity into something every household could use, and brought light into every room after dark.</p>
+        <p class="impact"><strong>Why it matters:</strong> It extended the working day and led to the electrical grid we depend on.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Incandescent_light_bulb" target="_blank" rel="noopener">Learn more about the light bulb</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a light bulb">
+        <svg viewBox="0 0 100 100"><path d="M50 10a28 28 0 0 1 16 51v9H34v-9A28 28 0 0 1 50 10z"/><path d="M38 78h24M42 86h16M42 62V46l8 8 8-8v16"/></svg>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="invention">
+      <div class="rank">6</div>
+      <div>
+        <h2>The Telephone</h2>
+        <div class="meta">1876 · Alexander Graham Bell</div>
+        <p>Bell’s device turned the human voice into an electrical signal and back again, so two people could talk across any distance in real time.</p>
+        <p class="impact"><strong>Why it matters:</strong> It was the start of instant long-distance communication.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Telephone" target="_blank" rel="noopener">Learn more about the telephone</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a classic telephone">
+        <svg viewBox="0 0 100 100"><path d="M14 40c0-14 14-18 36-18s36 4 36 18v6H68v-6H32v6H14z"/><rect x="12" y="52" width="76" height="30" rx="7"/><circle cx="50" cy="67" r="9"/><circle cx="50" cy="67" r="2"/></svg>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="invention">
+      <div class="rank">7</div>
+      <div>
+        <h2>Penicillin</h2>
+        <div class="meta">1928 · Alexander Fleming</div>
+        <p>Fleming noticed that a mold killed the bacteria growing around it. Years later, other scientists turned that discovery into the first widely used antibiotic.</p>
+        <p class="impact"><strong>Why it matters:</strong> Common infections stopped being deadly, and modern surgery became safe.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Learn more about penicillin</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a petri dish with mold">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="9"/><circle cx="30" cy="40" r="4"/><circle cx="70" cy="38" r="3"/><circle cx="68" cy="66" r="4"/><circle cx="34" cy="68" r="3"/><circle cx="50" cy="26" r="2"/></svg>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="invention">
+      <div class="rank">8</div>
+      <div>
+        <h2>The Airplane</h2>
+        <div class="meta">1903 · Orville and Wilbur Wright</div>
+        <p>The Wright brothers made the first controlled, powered flight with a heavier-than-air machine. It lasted twelve seconds and covered just over thirty meters.</p>
+        <p class="impact"><strong>Why it matters:</strong> Any city on Earth is now less than a day away.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Airplane" target="_blank" rel="noopener">Learn more about the airplane</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of an airplane">
+        <svg viewBox="0 0 100 100"><path d="M50 8l7 32 33 18v8L57 56l-2 24 11 8v5l-16-4-16 4v-5l11-8-2-24-33 10v-8l33-18z"/></svg>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="invention">
+      <div class="rank">9</div>
+      <div>
+        <h2>The Computer</h2>
+        <div class="meta">1940s · Many pioneers, including Alan Turing</div>
+        <p>Early room-sized machines could follow stored instructions to solve problems. Smaller and faster chips later put that power into every pocket and workplace.</p>
+        <p class="impact"><strong>Why it matters:</strong> It changed science, business, and daily life more quickly than any earlier tool.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Computer" target="_blank" rel="noopener">Learn more about the computer</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a computer screen">
+        <svg viewBox="0 0 100 100"><rect x="12" y="18" width="76" height="50" rx="5"/><path d="M50 68v12M34 82h32M28 36l11 9-11 9M46 54h16"/></svg>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="invention">
+      <div class="rank">10</div>
+      <div>
+        <h2>The Internet</h2>
+        <div class="meta">1983 · Vint Cerf, Bob Kahn, and many others</div>
+        <p>A shared set of rules let separate computer networks join into one. The World Wide Web, built on top of it in 1989, made that network easy for everyone to use.</p>
+        <p class="impact"><strong>Why it matters:</strong> Anyone can now learn, create, and connect with almost anyone else.</p>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Internet" target="_blank" rel="noopener">Learn more about the internet</a>
+      </div>
+      <div class="pic" role="img" aria-label="Illustration of a globe">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><ellipse cx="50" cy="50" rx="16" ry="38"/><path d="M12 50h76M18 30h64M18 70h64"/></svg>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    Rankings are a matter of opinion. Which invention would you add?
+  </footer>
+
+</body>
+</html>
